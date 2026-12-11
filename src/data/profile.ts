@@ -78,8 +78,11 @@ export interface PortfolioContent {
     discipline: string;
     city: string;
     availability: string;
-    tagline: string;
-    taglineFocus: string;
+    majorPrefix: string;
+    majorHighlight: string;
+    majorSuffix: string;
+    focusPrefix: string;
+    focusHighlight: string;
     ledeBeforeCamera: string;
     ledeCamera: string;
     ledeAfterCamera: string;
@@ -222,9 +225,11 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       discipline: 'Electronics & Telecommunications Engineering',
       city: 'Ho Chi Minh City',
       availability: 'Open to opportunities',
-      tagline:
-        'Fourth-year Electronics & Telecommunications Engineering student at Saigon University. Focused on ',
-      taglineFocus: 'Physical Design - VLSI',
+      majorPrefix: 'Fourth-year ',
+      majorHighlight: 'Electronics & Telecommunications Engineering',
+      majorSuffix: ' student at Saigon University.',
+      focusPrefix: 'Focused on ',
+      focusHighlight: 'Physical Design - VLSI',
       ledeBeforeCamera: 'Internship experience supporting the ',
       ledeCamera: 'AI Chip Camera (CDC)',
       ledeAfterCamera: ' project at FPT Telecom.',
@@ -602,9 +607,11 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       discipline: 'Kỹ thuật Điện tử - Viễn thông',
       city: 'TP. Hồ Chí Minh',
       availability: 'Sẵn sàng đón nhận cơ hội',
-      tagline:
-        'Sinh viên năm tư ngành Kỹ thuật Điện tử - Viễn thông tại Trường Đại học Sài Gòn. Định hướng theo chuyên ngành ',
-      taglineFocus: 'Physical Design - VLSI',
+      majorPrefix: 'Sinh viên năm tư ngành ',
+      majorHighlight: 'Kỹ thuật Điện tử - Viễn thông',
+      majorSuffix: ' tại Trường Đại học Sài Gòn.',
+      focusPrefix: 'Định hướng theo chuyên ngành ',
+      focusHighlight: 'Physical Design - VLSI',
       ledeBeforeCamera: 'Có kinh nghiệm thực tập Hỗ trợ dự án ',
       ledeCamera: 'AI Chip Camera (CDC)',
       ledeAfterCamera: ' tại FPT Telecom.',

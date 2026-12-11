@@ -107,11 +107,18 @@ export default function App() {
                   <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-[-0.028em] text-slate-950 text-balance sm:text-5xl lg:text-[3.75rem]">
                     {SHARED_PROFILE.name}
                   </h1>
-                  <p className="mt-5 max-w-2xl text-xl font-normal leading-[1.48] tracking-[-0.01em] text-slate-900 text-balance sm:text-[1.4rem]">
-                    {t.hero.tagline}
-                    <span className="font-semibold text-accent">{t.hero.taglineFocus}</span>.
-                  </p>
-                  <p className="mt-5 max-w-[60ch] text-base font-normal leading-[1.72] text-slate-600">
+                  <div className="mt-5 max-w-[54ch] space-y-1.5 text-base font-normal leading-[1.6] text-slate-700 sm:text-[1.0625rem]">
+                    <p>
+                      {t.hero.majorPrefix}
+                      <span className="font-semibold text-slate-950">{t.hero.majorHighlight}</span>
+                      {t.hero.majorSuffix}
+                    </p>
+                    <p>
+                      {t.hero.focusPrefix}
+                      <span className="font-semibold text-accent">{t.hero.focusHighlight}</span>.
+                    </p>
+                  </div>
+                  <p className="mt-4 max-w-[54ch] text-sm font-normal leading-[1.7] text-slate-600 sm:text-[0.9375rem]">
                     {t.hero.ledeBeforeCamera}
                     <span className="font-semibold text-slate-900">{t.hero.ledeCamera}</span>
                     {t.hero.ledeAfterCamera}
