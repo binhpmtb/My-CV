@@ -1,0 +1,412 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Phan Mai Thanh Bình</title>
+<meta name="claude:search" content="Online CV and portfolio page for an Electronics and Telecommunications Engineering student. Visitors read the profile, work experience, research and awards, skills and certificates, and can copy the contact email. Minimal two-column layout with a fixed monospace sidebar and a warm dark theme, like a personal Notion-style resume site.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Archivo:wght@700;800&display=swap">
+<style>
+/* Layout: fixed mono sidebar (nav + status) | reading column ~760px with hero card tilted at right */
+:root {
+  --bg: #1d1b1a;
+  --panel: #232120;
+  --fg: #f0ebe3;
+  --muted: #a8a29e;
+  --faint: #6f6964;
+  --line: #34302d;
+  --hl-bg: #5c4d0a;
+  --hl-fg: #fde68a;
+  --ok: #4ade80;
+  --font-display: "Archivo", "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #faf8f4; --panel: #f3efe8; --fg: #22201d; --muted: #5f5a55; --faint: #8f8882;
+    --line: #e2ddd4; --hl-bg: #fde68a; --hl-fg: #4a3b00; --ok: #16a34a; color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #faf8f4; --panel: #f3efe8; --fg: #22201d; --muted: #5f5a55; --faint: #8f8882;
+  --line: #e2ddd4; --hl-bg: #fde68a; --hl-fg: #4a3b00; --ok: #16a34a; color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.7; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--hl-fg); outline-offset: 3px; border-radius: 2px; }
+
+.layout { display: grid; grid-template-columns: minmax(220px, 26%) 1fr; min-height: 100vh; }
+
+/* Sidebar */
+.side {
+  position: sticky; top: env(safe-area-inset-top, 0px); height: 100vh; align-self: start;
+  border-right: 1px solid var(--line);
+  padding-block: 88px 40px; padding-left: max(28px, 18%); padding-right: 24px;
+  display: flex; flex-direction: column; font-family: var(--font-mono);
+}
+.brand { font-weight: 600; font-size: 15px; text-decoration: none; letter-spacing: .01em; }
+.nav { list-style: none; padding: 0; margin: 72px 0 0; display: grid; gap: 22px; }
+.nav a { text-decoration: none; color: var(--muted); font-size: 15.5px; transition: color .15s; }
+.nav a:hover, .nav a.active { color: var(--fg); }
+.nav a.active::before { content: "› "; color: var(--hl-fg); }
+.status { margin-top: auto; font-size: 13.5px; color: var(--faint); line-height: 1.8; }
+.status .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 8px; box-shadow: 0 0 0 0 var(--ok); animation: ping 2.4s infinite; }
+.status .mail { color: var(--muted); word-break: break-all; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); } 70%,100% { box-shadow: 0 0 0 7px transparent; } }
+
+/* Main */
+.main { padding-block: 80px 120px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); min-width: 0; }
+.wrap { max-width: 900px; margin-left: clamp(0px, 7vw, 120px); }
+
+.hero { display: grid; grid-template-columns: 1fr 230px; gap: 40px; align-items: start; }
+.edited { font-family: var(--font-mono); font-size: 14px; color: var(--faint); margin: 0 0 6px; }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(42px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 26px; text-wrap: balance; }
+.tagline { font-size: clamp(20px, 2.3vw, 26px); font-weight: 600; line-height: 1.45; margin: 0 0 22px; text-wrap: balance; }
+.lede { color: var(--muted); font-size: 19px; margin: 0; }
+mark { background: var(--hl-bg); color: var(--hl-fg); padding: 1px 4px; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.links { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 30px; font-size: 17px; }
+.links a { text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.links a:hover { color: var(--hl-fg); }
+
+/* Portrait placeholder card */
+.photo {
+  margin-top: 8px; aspect-ratio: 4 / 5; max-width: 100%; border-radius: 6px; transform: rotate(2deg);
+  background: var(--panel); border: 1px solid var(--line);
+  box-shadow: 0 18px 40px -12px rgba(0,0,0,.45);
+  display: grid; place-items: center; position: relative; overflow: hidden;
+  transition: transform .35s ease;
+}
+.photo:hover { transform: rotate(0deg); }
+.photo svg { position: absolute; inset: auto 0 0 0; width: 100%; height: 45%; opacity: .55; }
+.photo .initials { font-family: var(--font-display); font-weight: 800; font-size: 64px; color: var(--fg); letter-spacing: -.02em; position: relative; }
+.photo .cap { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-size: 11px; color: var(--faint); letter-spacing: .08em; text-transform: uppercase; }
+
+section { border-top: 1px solid var(--line); margin-top: 72px; padding-top: 56px; scroll-margin-top: 24px; }
+h2 { font-size: 30px; font-weight: 700; margin: 0 0 28px; letter-spacing: -0.01em; }
+h3 { font-size: 18.5px; font-weight: 600; margin: 0; line-height: 1.45; }
+p { margin: 0 0 18px; max-width: 68ch; }
+.soft { color: var(--muted); }
+
+/* Experience list */
+.entries { display: grid; gap: 40px; }
+.entry-head { display: flex; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap; align-items: baseline; }
+.when { font-family: var(--font-mono); font-size: 13.5px; color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.org { font-family: var(--font-mono); font-size: 14px; color: var(--hl-fg); margin: 4px 0 10px; }
+ul.points { margin: 0; padding-left: 20px; color: var(--muted); max-width: 70ch; }
+ul.points li { margin-bottom: 6px; }
+ul.points li::marker { color: var(--faint); }
+.now { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ok); border: 1px solid currentColor; border-radius: 99px; padding: 0 8px; margin-left: 8px; vertical-align: 2px; }
+
+/* Coursework tags */
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding: 0; list-style: none; }
+.tags li { font-family: var(--font-mono); font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 3px 10px; }
+
+/* Research paper callout */
+.paper { border-left: 2px solid var(--hl-bg); padding: 4px 0 4px 20px; margin: 14px 0 0; }
+.paper .title { font-style: italic; color: var(--fg); }
+.paper .meta { font-family: var(--font-mono); font-size: 13px; color: var(--faint); margin-top: 8px; }
+
+/* Prizes */
+.prizes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+.prize { border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; min-width: 0; }
+.prize .rank { font-family: var(--font-mono); font-size: 13px; color: var(--hl-fg); }
+.prize .name { font-weight: 600; margin: 4px 0 2px; }
+.prize .desc { color: var(--muted); font-size: 15.5px; line-height: 1.6; }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; }
+.skills > div { min-width: 0; }
+.skills h3 { font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--faint); text-transform: lowercase; margin-bottom: 8px; }
+.skills p { color: var(--muted); font-size: 16px; margin: 0 0 6px; }
+
+/* Timeline (certificates + milestones) */
+.timeline { list-style: none; padding: 0; margin: 0; display: grid; }
+.timeline li { display: grid; grid-template-columns: 90px 1fr; gap: 20px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.timeline li:last-child { border-bottom: 0; }
+.timeline .y { font-family: var(--font-mono); font-size: 14px; color: var(--faint); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.timeline .t { min-width: 0; }
+
+/* Contact */
+.contact-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 8px; }
+.addr { font-family: var(--font-mono); font-size: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; user-select: all; word-break: break-all; }
+button.copy { font: 500 14px var(--font-mono); background: var(--hl-bg); color: var(--hl-fg); border: 0; border-radius: 6px; padding: 11px 16px; cursor: pointer; }
+button.copy:hover { filter: brightness(1.12); }
+.contact-list { margin-top: 24px; display: grid; gap: 6px; font-family: var(--font-mono); font-size: 14.5px; color: var(--muted); }
+.contact-list span { color: var(--faint); display: inline-block; width: 92px; }
+footer { margin-top: 88px; font-family: var(--font-mono); font-size: 12.5px; color: var(--faint); }
+
+.reveal { transition: opacity .6s ease, transform .6s ease; }
+.reveal.pre { opacity: .35; transform: translateY(10px); }
+
+/* Mobile */
+.menu-btn { display: none; }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+  .side {
+    position: sticky; top: env(safe-area-inset-top, 0px); height: auto; z-index: 5; background: var(--bg);
+    border-right: 0; border-bottom: 1px solid var(--line);
+    padding-block: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  }
+  .menu-btn { display: block; font: 500 14px var(--font-mono); background: none; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  .nav { margin: 0; width: 100%; gap: 14px; padding-top: 16px; }
+  .nav[data-open="false"] { display: none; }
+  .status { display: none; }
+  .main { padding-block: 40px 80px; }
+  .wrap { margin-left: 0; }
+  .hero { grid-template-columns: 1fr; gap: 24px; }
+  .photo { order: -1; width: 150px; transform: rotate(-2deg); }
+  .prizes, .skills { grid-template-columns: 1fr; }
+  section { margin-top: 56px; padding-top: 44px; }
+}
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .timeline li { grid-template-columns: 1fr; gap: 2px; }
+}
+</style>
+
+<div class="layout">
+  <aside class="side">
+    <a class="brand" href="#top">thanhbinh.dev</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">menu</button>
+    <ul class="nav" id="nav" data-open="false">
+      <li><a href="#about">about</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#research">research &amp; awards</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#timeline">timeline</a></li>
+      <li><a href="#contact">say hi</a></li>
+    </ul>
+    <div class="status">
+      <div><span class="dot" aria-hidden="true"></span>Open to opportunities</div>
+      <div class="mail">binhpmtp1234@gmail.com</div>
+    </div>
+  </aside>
+
+  <main class="main" id="top">
+    <div class="wrap">
+      <header class="hero">
+        <div>
+          <p class="edited">Last edited December 11, 2026</p>
+          <h1>Phan Mai Thanh Bình</h1>
+          <p class="tagline">Telecom engineering student who likes turning plans into shipped projects.</p>
+          <p class="lede">Fourth-year Electronics &amp; Telecommunications Engineering at Saigon University. Business Intern on the <mark>AI Chip Camera</mark> project at FPT Telecom. Co-author of a <mark>Springer-published</mark> paper on FSO-MIMO optical links, and <mark>1st Prize</mark> at Creation X.</p>
+          <nav class="links" aria-label="Contact links">
+            <a href="#contact">Email</a>
+            <a href="https://facebook.com/pmtb15" target="_blank" rel="noopener">Facebook</a>
+            <a href="#research">Research</a>
+          </nav>
+        </div>
+        <figure class="photo" style="margin:8px 0 0" aria-label="Portrait placeholder">
+          <!-- Thay bằng ảnh thật: <img src="..." alt="Phan Mai Thanh Bình" style="width:100%;height:100%;object-fit:cover"> -->
+          <svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 50 Q 12.5 20 25 50 T 50 50 T 75 50 T 100 50 T 125 50 T 150 50 T 175 50 T 200 50" fill="none" stroke="var(--hl-fg)" stroke-width="1.4"/>
+            <path d="M0 58 Q 25 38 50 58 T 100 58 T 150 58 T 200 58" fill="none" stroke="var(--muted)" stroke-width="1"/>
+          </svg>
+          <span class="initials">TB</span>
+          <span class="cap">photo here</span>
+        </figure>
+      </header>
+
+      <section id="about" class="reveal">
+        <h2>About</h2>
+        <p>I'm a fourth-year student in Electronics and Telecommunications Engineering, currently working as a Business Intern supporting the planning of the AI Chip Camera project at FPT Telecom.</p>
+        <p>Student association work taught me how to organize people, run internal communication and take a program from idea to execution. I learn standardized processes quickly, pay attention to detail, and care about the team doing well, not just my own part.</p>
+        <p class="soft">On the technical side, my favourite ground is where signals meet the real world: optical channels over rivers, VLANs in a lab rack, sensors in a smart garden.</p>
+
+        <h3 style="margin-top:36px">Saigon University <span class="when" style="margin-left:10px">2023 – 2028</span></h3>
+        <p class="org" style="margin-bottom:6px">Electronics &amp; Telecommunications Engineering · Faculty of Engineering and Technology</p>
+        <ul class="tags" aria-label="Relevant coursework">
+          <li>Microcontroller Engineering</li><li>Digital Signal Processing</li><li>Computer Networks</li>
+          <li>Data Communication</li><li>Optical Communications</li><li>Circuit Theory</li>
+          <li>Information Theory</li><li>IoT Programming</li>
+        </ul>
+      </section>
+
+      <section id="experience" class="reveal">
+        <h2>Experience</h2>
+        <div class="entries">
+          <article>
+            <div class="entry-head"><h3>Business Intern · AI Chip Camera Project Planning<span class="now">now</span></h3><span class="when">Present</span></div>
+            <p class="org">FPT Telecom</p>
+            <ul class="points">
+              <li>Supported the implementation plan and progress tracking for the AI Chip Camera project; compiled information for stakeholder reports.</li>
+              <li>Coordinated with technical and operations teams to keep documentation and work checklists up to date.</li>
+              <li>Built time management and problem-solving habits in a professional tech corporate environment.</li>
+            </ul>
+          </article>
+          <article>
+            <div class="entry-head"><h3>Executive Committee · Head of Communications<span class="now">now</span></h3><span class="when">05/2025 – Present</span></div>
+            <p class="org">Student Association, Faculty of Engineering and Technology</p>
+            <ul class="points">
+              <li>Coordinated and managed people for the Faculty's activities.</li>
+              <li>Produced visual content and applied graphic design to strengthen the Faculty's brand identity.</li>
+              <li>Developed ideas, shot and edited videos, and designed communication materials.</li>
+            </ul>
+          </article>
+          <article>
+            <div class="entry-head"><h3>Seasonal Worker</h3><span class="when">07/2026</span></div>
+            <p class="org">Mycobox Straw Mushroom Farm</p>
+            <ul class="points">
+              <li>Processed, harvested and packaged straw mushrooms following the farm's industrial procedures.</li>
+              <li>Handled physically demanding work under labor safety rules and organized tasks to a short timeframe as a team.</li>
+            </ul>
+          </article>
+          <article>
+            <div class="entry-head"><h3>Collaborator · Network Infrastructure Simulation &amp; Lab Deployment</h3><span class="when">03/2026</span></div>
+            <p class="org">Academic project</p>
+            <ul class="points">
+              <li>Configured LAN/VLAN networks for simulated enterprise models.</li>
+              <li>Followed standard technical procedures with systems thinking and attention to detail.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="research" class="reveal">
+        <h2>Research &amp; awards</h2>
+        <div class="entries">
+          <article>
+            <div class="entry-head"><h3>University-level Scientific Research Project</h3><span class="when">2024 – 2025</span></div>
+            <p class="org">Code SV2024-116 · Supervisor: Dr. Hồ Văn Cừu · Rated Good</p>
+            <p class="soft">Research on free-space optical channel models to establish a backup transmission line for river-crossing fiber optic links.</p>
+            <div class="paper">
+              <div class="title">“Design of FSO-MIMO Wireless Optical Channels to Increase Signal-to-Noise Ratio on River and Swamp Transmission Lines”</div>
+              <div class="soft" style="font-size:15.5px;margin-top:6px">Co-author. Accepted and presented at ICEOE 2025, the 8th International Conference on Environment and Ocean Engineering.</div>
+              <div class="meta">Springer · Lecture Notes in Civil Engineering · EI Compendex, Scopus, Inspec</div>
+            </div>
+          </article>
+          <article>
+            <h3>Academic competitions</h3>
+            <p class="org">EET Club, Faculty of Engineering and Technology</p>
+            <div class="prizes">
+              <div class="prize">
+                <div class="rank">1st Prize · Creation X</div>
+                <div class="name">Smart Garden</div>
+                <div class="desc">IoT project for automated garden monitoring and care.</div>
+              </div>
+              <div class="prize">
+                <div class="rank">3rd Prize · Creation IX</div>
+                <div class="name">Student Contrack-er</div>
+                <div class="desc">Website built on Google AI Studio that helps students check contracts.</div>
+              </div>
+            </div>
+          </article>
+          <article>
+            <div class="entry-head"><h3>Certificate of Merit · Outstanding Achievement in Student Activities</h3><span class="when">10/2025</span></div>
+            <p class="org">Student Association Executive Committee, Saigon University · AY 2024 – 2025</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" class="reveal">
+        <h2>Skills</h2>
+        <div class="skills">
+          <div>
+            <h3>technical</h3>
+            <p>LAN/VLAN configuration, IoT programming, microcontrollers, optical channel modelling.</p>
+          </div>
+          <div>
+            <h3>office &amp; media</h3>
+            <p>Google Workspace and Microsoft Office (MOS Word, MOS PowerPoint). Graphic design, video shooting and editing.</p>
+          </div>
+          <div>
+            <h3>teamwork &amp; leadership</h3>
+            <p>Leading Youth Union and Student Association teams; running programs from initial idea to execution.</p>
+          </div>
+          <div>
+            <h3>work ethic</h3>
+            <p>Learns technical procedures fast, follows labor safety rules, punctual and used to lab and factory settings.</p>
+          </div>
+          <div>
+            <h3>english</h3>
+            <p>Reads technical documents, equipment configurations and hardware specs. Working toward TOEIC 600+ by end of 2026.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="timeline" class="reveal">
+        <h2>Timeline</h2>
+        <ol class="timeline">
+          <li><span class="y">2026</span><span class="t">Business Intern at FPT Telecom, AI Chip Camera project</span></li>
+          <li><span class="y">2026</span><span class="t">Network infrastructure lab project · seasonal work at Mycobox farm</span></li>
+          <li><span class="y">2025</span><span class="t">FSO-MIMO paper at ICEOE 2025 (Springer) · Head of Communications · Certificate of Merit</span></li>
+          <li><span class="y">2024</span><span class="t">Started university research project SV2024-116</span></li>
+          <li><span class="y">2023</span><span class="t">Entered Saigon University, Electronics &amp; Telecommunications</span></li>
+          <li><span class="y">2022</span><span class="t">MOS PowerPoint Office 2016</span></li>
+          <li><span class="y">2021</span><span class="t">MOS Word Office 2016</span></li>
+        </ol>
+      </section>
+
+      <section id="contact" class="reveal">
+        <h2>Say hi</h2>
+        <p class="soft">Looking for internships and roles in telecom, networking or tech project coordination. The fastest way to reach me is email.</p>
+        <div class="contact-row">
+          <span class="addr" id="addr">binhpmtp1234@gmail.com</span>
+          <button class="copy" id="copy-btn" type="button">copy email</button>
+        </div>
+        <div class="contact-list">
+          <div><span>phone</span>0984 291 548</div>
+          <div><span>facebook</span><a href="https://facebook.com/pmtb15" target="_blank" rel="noopener">facebook.com/pmtb15</a></div>
+          <div><span>based in</span>Tăng Nhơn Phú, Ho Chi Minh City</div>
+        </div>
+        <footer>© 2026 Phan Mai Thanh Bình</footer>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  // Mobile menu
+  var btn = document.getElementById('menu-btn'), nav = document.getElementById('nav');
+  btn.addEventListener('click', function () {
+    var open = nav.dataset.open !== 'true';
+    nav.dataset.open = String(open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'close' : 'menu';
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A' && window.matchMedia('(max-width: 860px)').matches) {
+      nav.dataset.open = 'false'; btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'menu';
+    }
+  });
+
+  // Highlight the section in view
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function onScroll() {
+    var y = window.scrollY + window.innerHeight * 0.35, current = null;
+    sections.forEach(function (s, i) { if (s && s.offsetTop <= y) current = i; });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Gentle reveal (sections stay readable at rest)
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.remove('pre'); io.unobserve(en.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('pre'); io.observe(el); }
+    });
+  }
+
+  // Copy email
+  var copyBtn = document.getElementById('copy-btn'), addr = document.getElementById('addr');
+  copyBtn.addEventListener('click', function () {
+    var text = addr.textContent.trim();
+    function done() { copyBtn.textContent = 'copied'; setTimeout(function () { copyBtn.textContent = 'copy email'; }, 1600); }
+    function fallback() { var r = document.createRange(); r.selectNodeContents(addr); var s = getSelection(); s.removeAllRanges(); s.addRange(r); copyBtn.textContent = 'press Ctrl+C'; }
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>
+
+</body></html>
