@@ -79,13 +79,10 @@ export interface PortfolioContent {
     city: string;
     availability: string;
     tagline: string;
+    taglineFocus: string;
     ledeBeforeCamera: string;
     ledeCamera: string;
-    ledeBeforeSpringer: string;
-    ledeSpringer: string;
-    ledeBeforePrize: string;
-    ledePrize: string;
-    ledeAfterPrize: string;
+    ledeAfterCamera: string;
     copyEmail: string;
     emailCopied: string;
     copyFailed: string;
@@ -225,15 +222,12 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       discipline: 'Electronics & Telecommunications Engineering',
       city: 'Ho Chi Minh City',
       availability: 'Open to opportunities',
-      tagline: 'Telecom engineering student who likes turning plans into shipped projects.',
-      ledeBeforeCamera:
-        'Fourth-year Electronics & Telecommunications Engineering student at Saigon University. Business Intern on the ',
-      ledeCamera: 'AI Chip Camera',
-      ledeBeforeSpringer: ' project at FPT Telecom. Co-author of a ',
-      ledeSpringer: 'Springer-published',
-      ledeBeforePrize: ' paper on FSO-MIMO optical links, and ',
-      ledePrize: '1st Prize',
-      ledeAfterPrize: ' at Creation X.',
+      tagline:
+        'Fourth-year Electronics & Telecommunications Engineering student at Saigon University. Focused on ',
+      taglineFocus: 'Physical Design - VLSI',
+      ledeBeforeCamera: 'Internship experience supporting the ',
+      ledeCamera: 'AI Chip Camera (CDC)',
+      ledeAfterCamera: ' project at FPT Telecom.',
       copyEmail: 'Copy Email',
       emailCopied: 'Email Copied',
       copyFailed: 'Copy failed — select below',
@@ -257,7 +251,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     proofHighlights: [
       {
         value: 'FPT Telecom',
-        label: 'Business Intern · AI Chip Camera',
+        label: 'Project Support Intern · AI Chip Camera',
         href: '#experience',
       },
       {
@@ -279,14 +273,14 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     about: {
       heading: 'About',
       paragraphs: [
-        "I'm a fourth-year student in Electronics and Telecommunications Engineering, currently working as a Business Intern supporting the planning of the AI Chip Camera project at FPT Telecom.",
+        "I'm a fourth-year student in Electronics and Telecommunications Engineering, currently working as a Project Support Intern on the AI Chip Camera project at FPT Telecom, assisting with project planning.",
         'Student association work taught me how to organize people, run internal communication, and take a program from idea to execution. I learn standardized processes quickly, pay attention to detail, and care about the team doing well—not just my own part.',
         'On the technical side, my favourite ground is where signals meet the real world: optical channels over rivers, VLANs in a lab rack, and sensors in a smart garden.',
       ],
       facts: [
         { label: 'Based in', value: 'Tăng Nhơn Phú, Ho Chi Minh City' },
         { label: 'University', value: 'Saigon University (4th year)' },
-        { label: 'Current role', value: 'Business Intern, FPT Telecom' },
+        { label: 'Current role', value: 'Project Support Intern, FPT Telecom' },
         { label: 'English goal', value: 'TOEIC 600+ by end of 2026' },
       ],
       education: {
@@ -320,7 +314,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       items: [
         {
           id: 'fpt-telecom',
-          role: 'Business Intern · AI Chip Camera Project Planning',
+          role: 'Project Support Intern · AI Chip Camera Project Planning',
           organization: 'FPT Telecom',
           period: 'Present',
           isCurrent: true,
@@ -515,7 +509,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         {
           id: 'tl-fpt',
           year: '2026',
-          entry: 'Business Intern at FPT Telecom, AI Chip Camera project',
+          entry: 'Project Support Intern at FPT Telecom, AI Chip Camera project',
           category: 'milestones',
           categoryLabel: 'Milestone',
         },
@@ -608,15 +602,12 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       discipline: 'Kỹ thuật Điện tử - Viễn thông',
       city: 'TP. Hồ Chí Minh',
       availability: 'Sẵn sàng đón nhận cơ hội',
-      tagline: 'Sinh viên kỹ thuật viễn thông thích biến kế hoạch thành dự án hoàn chỉnh.',
-      ledeBeforeCamera:
-        'Sinh viên năm tư ngành Kỹ thuật Điện tử – Viễn thông tại Trường Đại học Sài Gòn. Thực tập sinh Kinh doanh hỗ trợ dự án ',
-      ledeCamera: 'AI Chip Camera',
-      ledeBeforeSpringer: ' tại FPT Telecom. Đồng tác giả bài báo ',
-      ledeSpringer: 'xuất bản bởi Springer',
-      ledeBeforePrize: ' về kênh truyền quang FSO-MIMO và đạt ',
-      ledePrize: 'Giải Nhất',
-      ledeAfterPrize: ' cuộc thi Creation X.',
+      tagline:
+        'Sinh viên năm tư ngành Kỹ thuật Điện tử - Viễn thông tại Trường Đại học Sài Gòn. Định hướng theo chuyên ngành ',
+      taglineFocus: 'Physical Design - VLSI',
+      ledeBeforeCamera: 'Có kinh nghiệm thực tập Hỗ trợ dự án ',
+      ledeCamera: 'AI Chip Camera (CDC)',
+      ledeAfterCamera: ' tại FPT Telecom.',
       copyEmail: 'Sao chép email',
       emailCopied: 'Đã sao chép email',
       copyFailed: 'Không thể sao chép — chọn bên dưới',
@@ -640,7 +631,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     proofHighlights: [
       {
         value: 'FPT Telecom',
-        label: 'Thực tập sinh · Dự án AI Chip Camera',
+        label: 'Thực tập sinh Hỗ trợ dự án · AI Chip Camera',
         href: '#experience',
       },
       {
@@ -662,14 +653,14 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     about: {
       heading: 'Giới thiệu',
       paragraphs: [
-        'Mình là sinh viên năm tư ngành Kỹ thuật Điện tử – Viễn thông, hiện đang là Thực tập sinh Kinh doanh hỗ trợ lập kế hoạch cho dự án AI Chip Camera tại FPT Telecom.',
+        'Mình là sinh viên năm tư ngành Kỹ thuật Điện tử – Viễn thông, hiện là Thực tập sinh Hỗ trợ dự án tại FPT Telecom, tham gia lập kế hoạch cho dự án AI Chip Camera.',
         'Hoạt động trong Hội Sinh viên giúp mình rèn khả năng điều phối nhân sự, truyền thông nội bộ và triển khai chương trình từ ý tưởng đến khi hoàn thiện. Mình tiếp thu nhanh quy trình chuẩn hóa, chú trọng tiểu tiết và đề cao kết quả chung của cả nhóm.',
         'Về mặt kỹ thuật, mình đặc biệt hứng thú ở nơi tín hiệu gắn với thực tế: kênh truyền quang vượt sông, hệ thống VLAN trong phòng lab và cảm biến trong khu vườn thông minh.',
       ],
       facts: [
         { label: 'Khu vực', value: 'Tăng Nhơn Phú, TP. Hồ Chí Minh' },
         { label: 'Trường học', value: 'Đại học Sài Gòn (Năm tư)' },
-        { label: 'Vị trí hiện tại', value: 'Thực tập sinh Kinh doanh, FPT Telecom' },
+        { label: 'Vị trí hiện tại', value: 'Thực tập sinh Hỗ trợ dự án, FPT Telecom' },
         { label: 'Mục tiêu tiếng Anh', value: 'TOEIC 600+ vào cuối năm 2026' },
       ],
       education: {
@@ -703,7 +694,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       items: [
         {
           id: 'fpt-telecom',
-          role: 'Thực tập sinh Kinh doanh · Lập kế hoạch dự án AI Chip Camera',
+          role: 'Thực tập sinh Hỗ trợ dự án · Lập kế hoạch dự án AI Chip Camera',
           organization: 'FPT Telecom',
           period: 'Hiện tại',
           isCurrent: true,
@@ -897,7 +888,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         {
           id: 'tl-fpt',
           year: '2026',
-          entry: 'Thực tập sinh Kinh doanh tại FPT Telecom, dự án AI Chip Camera',
+          entry: 'Thực tập sinh Hỗ trợ dự án tại FPT Telecom, dự án AI Chip Camera',
           category: 'milestones',
           categoryLabel: 'Cột mốc',
         },
