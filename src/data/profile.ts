@@ -457,8 +457,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         problem:
           'Modelling free-space optical (FSO-MIMO) wireless channels to improve signal-to-noise ratio and serve as a backup link for river- and swamp-crossing fiber optic lines.',
         role: 'Co-author on project SV2024-116, supervised by Dr. Hồ Văn Cừu.',
-        tools: 'Placeholder — specific simulation software and modelling tools to be added.',
-        toolsIsPlaceholder: true,
+        tools: 'OptiSystem - Optiwave',
+        toolsIsPlaceholder: false,
         result:
           'Rated Good at university review. Accepted and presented at ICEOE 2025; published in Springer Lecture Notes in Civil Engineering (EI Compendex, Scopus, Inspec).',
         objective:
@@ -901,8 +901,8 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         problem:
           'Nghiên cứu mô hình kênh truyền quang không dây FSO-MIMO nhằm tăng tỷ số tín hiệu trên nhiễu (SNR) và thiết lập tuyến truyền dẫn dự phòng cho cáp quang vượt sông, đầm lầy.',
         role: 'Đồng tác giả trong đề tài SV2024-116, dưới sự hướng dẫn của TS. Hồ Văn Cừu.',
-        tools: 'Placeholder — sẽ bổ sung tên phần mềm và môi trường mô phỏng cụ thể.',
-        toolsIsPlaceholder: true,
+        tools: 'OptiSystem - Optiwave',
+        toolsIsPlaceholder: false,
         result:
           'Đề tài xếp loại Tốt. Bài báo được chấp nhận và trình bày tại ICEOE 2025, xuất bản bởi Springer — Lecture Notes in Civil Engineering (EI Compendex, Scopus, Inspec).',
         objective:

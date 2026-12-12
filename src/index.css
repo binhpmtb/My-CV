@@ -173,6 +173,114 @@
   animation: trace-pulse-once 2.5s cubic-bezier(0.22, 1, 0.36, 1) 0.65s 1 forwards;
 }
 
+/* Scroll-driven Experience circuit timeline (transform & opacity only) */
+.timeline-rail-fill {
+  transform: scaleY(0);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.timeline-signal-tip {
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  transition: opacity 140ms ease-out;
+}
+
+.timeline-node-active {
+  opacity: 0;
+  transform: scale(0.45);
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 180ms ease-out;
+}
+
+.timeline-node-active.is-reached {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes timeline-node-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(2.45);
+    opacity: 0;
+  }
+}
+
+.timeline-pulse-once {
+  animation: timeline-node-pulse 680ms cubic-bezier(0.16, 1, 0.3, 1) 1 forwards;
+  will-change: transform, opacity;
+}
+
+.timeline-pulse-loop {
+  animation: timeline-node-pulse 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.timeline-branch {
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition:
+    transform 200ms ease-out,
+    opacity 140ms ease-out;
+}
+
+.timeline-branch.is-revealed {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.timeline-card-reveal {
+  opacity: 0;
+  transform: translate3d(24px, 0, 0);
+  transition:
+    transform 400ms ease-out 140ms,
+    opacity 400ms ease-out 140ms;
+}
+
+.timeline-card-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.timeline-bullet {
+  opacity: 0;
+  transform: translate3d(10px, 0, 0);
+  transition-property: transform, opacity;
+  transition-duration: 280ms, 280ms;
+  transition-timing-function: ease-out, ease-out;
+}
+
+.timeline-bullet.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.timeline-bullet-delay-0 {
+  transition-delay: 260ms;
+}
+
+.timeline-bullet-delay-1 {
+  transition-delay: 340ms;
+}
+
+.timeline-bullet-delay-2 {
+  transition-delay: 420ms;
+}
+
+.timeline-bullet-delay-3 {
+  transition-delay: 500ms;
+}
+
+.timeline-bullet-delay-4 {
+  transition-delay: 580ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -189,6 +297,24 @@
   }
   .chip-card-interactive:hover {
     transform: none;
+  }
+  .timeline-rail-fill {
+    transform: scaleY(1) !important;
+  }
+  .timeline-signal-tip,
+  .timeline-pulse-once,
+  .timeline-pulse-loop {
+    animation: none !important;
+    opacity: 0 !important;
+    display: none !important;
+  }
+  .timeline-node-active,
+  .timeline-branch,
+  .timeline-card-reveal,
+  .timeline-bullet {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 
@@ -214,5 +340,23 @@
   .chip-card::before,
   .chip-card::after {
     display: none !important;
+  }
+  .timeline-rail-fill {
+    transform: scaleY(1) !important;
+  }
+  .timeline-signal-tip,
+  .timeline-pulse-once,
+  .timeline-pulse-loop {
+    animation: none !important;
+    display: none !important;
+  }
+  .timeline-node-active,
+  .timeline-branch,
+  .timeline-card-reveal,
+  .timeline-bullet {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    visibility: visible !important;
   }
 }

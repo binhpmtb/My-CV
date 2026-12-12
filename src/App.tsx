@@ -11,6 +11,7 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CircuitDivider, HeroCircuitBg } from './components/CircuitGraphics';
 import { DetailModal, type ModalTarget } from './components/DetailModal';
+import { ExperienceTimeline } from './components/ExperienceTimeline';
 import { Header } from './components/Header';
 import { PortraitPanel } from './components/PortraitPanel';
 import {
@@ -330,7 +331,7 @@ export function App() {
           {/* 02 · EXPERIENCE TIMELINE */}
           <section
             id="experience"
-            className="bg-surface-subtle py-16 sm:py-20 print:bg-white print:py-8"
+            className="overflow-x-clip bg-surface-subtle py-16 sm:py-20 print:overflow-visible print:bg-white print:py-8"
           >
             <div className="mx-auto max-w-6xl px-5 sm:px-8 print:px-0">
               <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
@@ -368,97 +369,10 @@ export function App() {
                 </div>
               </div>
 
-              <div className="relative mt-10 pl-7 sm:pl-11">
-                {/* Vertical circuit trace rail */}
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-3 left-[7px] top-4 w-[1px] bg-silver/80 sm:left-[9px] print:bg-slate-300"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-2.5 left-[4px] h-[1px] w-[7px] bg-silver/80 sm:left-[6px] print:hidden"
-                />
-
-                <ol className="space-y-6">
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    {filteredExperience.map((entry) => (
-                      <motion.li
-                        key={entry.id}
-                        layout="position"
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6 }}
-                        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                        className="relative"
-                      >
-                        {/* Hollow circular via node */}
-                        <span
-                          aria-hidden="true"
-                          className={`absolute -left-7 top-6 flex h-[15px] w-[15px] items-center justify-center rounded-full border-2 bg-surface-subtle sm:-left-11 sm:h-[19px] sm:w-[19px] print:bg-white ${
-                            entry.isFeatured ? 'border-accent' : 'border-silver'
-                          }`}
-                        >
-                          {entry.isFeatured && (
-                            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                          )}
-                        </span>
-
-                        {/* Horizontal routing branch stub */}
-                        <span
-                          aria-hidden="true"
-                          className={`absolute -left-[13px] top-[31px] h-[1px] w-[13px] sm:-left-[25px] sm:top-[33px] sm:w-[25px] print:hidden ${
-                            entry.isFeatured ? 'bg-accent/70' : 'bg-silver/80'
-                          }`}
-                        />
-
-                        <article
-                          className={`chip-card chip-card-interactive p-5 sm:p-6 ${
-                            entry.isFeatured ? 'chip-card-featured' : ''
-                          }`}
-                        >
-                          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                            <p
-                              className={`font-mono-tech text-[14px] font-medium leading-[1.45] ${
-                                entry.isFeatured ? 'text-accent' : 'text-ink-muted'
-                              }`}
-                            >
-                              {entry.isFeatured
-                                ? `${t.experience.featuredLabel} · ${t.experience.currentLabel}`
-                                : entry.isCurrent
-                                  ? `${entry.categoryLabel} · ${t.experience.currentLabel}`
-                                  : entry.categoryLabel}
-                            </p>
-                            <p className="font-mono-tech shrink-0 text-[14px] font-normal leading-[1.45] text-ink-muted">
-                              {entry.period}
-                            </p>
-                          </div>
-
-                          <h3 className="mt-2 font-display text-[22px] font-bold leading-[1.2] text-black">
-                            {entry.role}
-                          </h3>
-                          <p className="mt-1.5 text-[17px] font-medium leading-[1.5] text-ink-muted">
-                            {entry.organization}
-                          </p>
-
-                          <ul className="mt-4 space-y-2.5 text-[17px] font-normal leading-[1.6] text-ink-body">
-                            {entry.highlights.map((bullet) => (
-                              <li key={bullet} className="flex items-start gap-2.5">
-                                <span
-                                  aria-hidden="true"
-                                  className={`mt-[11px] h-1.5 w-1.5 shrink-0 ${
-                                    entry.isFeatured ? 'bg-accent' : 'bg-silver'
-                                  }`}
-                                />
-                                <span>{bullet}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </article>
-                      </motion.li>
-                    ))}
-                  </AnimatePresence>
-                </ol>
-              </div>
+              <ExperienceTimeline
+                items={filteredExperience}
+                featuredLabel={t.experience.featuredLabel}
+              />
             </div>
           </section>
 
