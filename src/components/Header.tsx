@@ -1,29 +1,44 @@
-import { Menu, X } from 'lucide-react';
+import { Globe, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
-import { type PortfolioContent, type SectionId, SHARED_PROFILE } from '../data/profile';
+import {
+  SHARED_PROFILE,
+  type Locale,
+  type PortfolioContent,
+  type SectionId,
+} from '../data/profile';
 
 interface HeaderProps {
-  activeSection: SectionId;
+  activeSection: SectionId | null;
+  locale: Locale;
+  onToggleLocale: () => void;
   nav: PortfolioContent['nav'];
   copy: PortfolioContent['header'];
+  languageSwitch: PortfolioContent['languageSwitch'];
 }
 
-export function Header({ activeSection, nav, copy }: HeaderProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+export function Header({
+  activeSection,
+  locale,
+  onToggleLocale,
+  nav,
+  copy,
+  languageSwitch,
+}: HeaderProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onResize = () => {
       if (window.innerWidth >= 768) {
-        setMobileOpen(false);
+        setMenuOpen(false);
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setMobileOpen(false);
+        setMenuOpen(false);
       }
     };
-    window.addEventListener('resize', onResize);
+    window.addEventListener('resize', onResize, { passive: true });
     window.addEventListener('keydown', onKeyDown);
     return () => {
       window.removeEventListener('resize', onResize);
@@ -32,35 +47,43 @@ export function Header({ activeSection, nav, copy }: HeaderProps) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 h-16 border-b border-slate-200/80 bg-[#F8F9FB]/85 backdrop-blur-md print:hidden">
-      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-8 px-6 sm:px-8 lg:px-12">
+    <header className="sticky top-0 z-40 border-b border-silver/45 bg-white/95 backdrop-blur-md print:hidden">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:gap-4 lg:px-8">
         <a
           href="#top"
-          className="font-display shrink-0 whitespace-nowrap text-base font-bold tracking-tight text-slate-950 transition-colors duration-150 hover:text-accent"
+          onClick={() => setMenuOpen(false)}
+          className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-[17px] font-bold leading-[1.2] tracking-tight text-black transition-colors duration-150 hover:text-accent"
         >
+          <span
+            aria-hidden="true"
+            className="relative inline-flex h-4 w-4 shrink-0 items-start justify-start rounded-[2px] border-[1.5px] border-black p-[2px]"
+          >
+            <span className="h-1.5 w-1.5 bg-accent" />
+          </span>
           {SHARED_PROFILE.brand}
         </a>
 
-        <nav aria-label={copy.primaryNavLabel} className="hidden items-center gap-7 md:flex">
-          {nav.map((link) => {
-            const isActive = activeSection === link.id;
+        <nav
+          aria-label={copy.primaryNavLabel}
+          className="hidden items-center gap-3.5 md:flex lg:gap-7"
+        >
+          {nav.map((item) => {
+            const isActive = activeSection === item.id;
             return (
               <a
-                key={link.id}
-                href={`#${link.id}`}
+                key={item.id}
+                href={`#${item.id}`}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative shrink-0 whitespace-nowrap py-1 text-sm transition-colors duration-150 ${
-                  isActive
-                    ? 'font-semibold text-slate-950'
-                    : 'font-normal text-slate-600 hover:text-slate-950'
+                className={`relative inline-flex h-16 shrink-0 items-center whitespace-nowrap text-[14px] font-medium leading-[1.2] transition-colors duration-150 lg:text-[15px] ${
+                  isActive ? 'text-black' : 'text-[#374151] hover:text-black'
                 }`}
               >
-                {link.label}
+                {item.label}
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-underline"
-                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-x-0 -bottom-[21px] h-[2px] bg-accent"
+                    transition={{ type: 'spring', stiffness: 460, damping: 38 }}
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-accent"
                   />
                 )}
               </a>
@@ -68,63 +91,90 @@ export function Header({ activeSection, nav, copy }: HeaderProps) {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center">
+        <div className="flex shrink-0 items-center gap-2 lg:gap-2.5">
+          <button
+            type="button"
+            onClick={onToggleLocale}
+            aria-label={languageSwitch.ariaLabel}
+            className="font-mono-tech inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-silver/65 bg-white px-2.5 text-[14px] font-medium leading-none transition-colors duration-150 hover:border-black lg:px-3"
+          >
+            <Globe className="h-3.5 w-3.5 text-[#374151]" aria-hidden="true" />
+            <span className={locale === 'vi' ? 'text-accent' : 'font-normal text-ink-muted'}>
+              VI
+            </span>
+            <span className="font-normal text-silver" aria-hidden="true">
+              /
+            </span>
+            <span className={locale === 'en' ? 'text-accent' : 'font-normal text-ink-muted'}>
+              EN
+            </span>
+          </button>
+
           <a
             href="#contact"
-            className="hidden h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-accent px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-hover md:inline-flex"
+            className="hidden h-10 shrink-0 items-center whitespace-nowrap rounded-[4px] bg-accent px-3.5 text-[14px] font-medium leading-none text-white transition-colors duration-150 hover:bg-accent-hover sm:inline-flex lg:px-4 lg:text-[15px]"
           >
             {copy.cta}
           </a>
+
           <button
             type="button"
-            onClick={() => setMobileOpen((open) => !open)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-navigation"
-            aria-label={mobileOpen ? copy.closeMenuLabel : copy.openMenuLabel}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors duration-150 hover:bg-slate-100 md:hidden"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={menuOpen ? copy.closeMenuLabel : copy.openMenuLabel}
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] border border-silver/65 bg-white text-black transition-colors duration-150 hover:border-black md:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {menuOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
       <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            id="mobile-navigation"
-            initial={{ opacity: 0, y: -8 }}
+        {menuOpen && (
+          <motion.nav
+            id="mobile-nav-drawer"
+            aria-label={copy.mobileNavLabel}
+            initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="border-b border-slate-200 bg-[#F8F9FB] px-6 pb-6 pt-3 shadow-lg md:hidden"
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="border-t border-silver/40 bg-white px-5 pb-5 pt-2 shadow-lg md:hidden"
           >
-            <nav aria-label={copy.mobileNavLabel} className="flex flex-col divide-y divide-slate-200/80">
-              {nav.map((link) => {
-                const isActive = activeSection === link.id;
+            <ul className="divide-y divide-silver/25">
+              {nav.map((item) => {
+                const isActive = activeSection === item.id;
                 return (
-                  <a
-                    key={link.id}
-                    href={`#${link.id}`}
-                    onClick={() => setMobileOpen(false)}
-                    className={`flex min-h-11 items-center text-base transition-colors duration-150 ${
-                      isActive
-                        ? 'font-semibold text-accent'
-                        : 'font-normal text-slate-700 hover:text-slate-950'
-                    }`}
-                  >
-                    {link.label}
-                  </a>
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      aria-current={isActive ? 'location' : undefined}
+                      onClick={() => setMenuOpen(false)}
+                      className={`flex min-h-11 items-center justify-between py-2.5 text-[16px] font-medium leading-[1.3] transition-colors duration-150 ${
+                        isActive ? 'text-accent' : 'text-ink-body hover:text-black'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+                      )}
+                    </a>
+                  </li>
                 );
               })}
-            </nav>
+            </ul>
             <a
               href="#contact"
-              onClick={() => setMobileOpen(false)}
-              className="mt-4 flex h-11 w-full items-center justify-center whitespace-nowrap rounded-lg bg-accent px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-hover"
+              onClick={() => setMenuOpen(false)}
+              className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-[4px] bg-accent px-4 text-[15px] font-medium text-white transition-colors duration-150 hover:bg-accent-hover"
             >
               {copy.cta}
             </a>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>

@@ -1,80 +1,218 @@
 @import "tailwindcss";
 
+:root {
+  --color-mit-red: #750014;
+  --color-mit-red-hover: #59000f;
+  --color-silver: #8b959e;
+  --color-silver-line: rgba(139, 149, 158, 0.42);
+  --color-silver-subtle: rgba(139, 149, 158, 0.22);
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-surface-subtle: #f4f5f6;
+  --color-ink-body: #22262a;
+  --color-ink-muted: #4b5563;
+  --color-on-dark-body: #d4d8dc;
+}
+
 @theme {
-  --font-display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --color-accent: #274f54;
-  --color-accent-hover: #1e3f43;
+  --font-display: "Google Sans", Arial, sans-serif;
+  --font-sans: "Google Sans", Arial, sans-serif;
+  --font-mono: "Google Sans Code", monospace;
+  --color-accent: #750014;
+  --color-accent-hover: #59000f;
+  --color-silver: #8b959e;
+  --color-surface-subtle: #f4f5f6;
+  --color-ink-body: #22262a;
+  --color-ink-muted: #4b5563;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    font-feature-settings: "zero" 0;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
     color-scheme: light;
+    background-color: var(--color-white);
+    color: var(--color-ink-body);
+    font-synthesis-weight: none;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.2;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
+    outline: 2px solid var(--color-mit-red);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-white);
   }
 }
 
-.num-sans {
-  font-family: var(--font-sans);
+.font-mono-tech {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums lining-nums;
-  font-feature-settings: "tnum" 1, "lnum" 1, "zero" 0;
 }
 
-.meta-date {
-  font-family: var(--font-sans);
-  font-size: 0.84375rem; /* 13.5px */
-  line-height: 1.4;
-  letter-spacing: 0.02em;
+.num-tabular {
   font-variant-numeric: tabular-nums lining-nums;
-  font-feature-settings: "tnum" 1, "lnum" 1, "zero" 0;
-  background-color: transparent;
 }
 
-@keyframes optical-drift {
+/* Faint VLSI layout pitch grid on hero */
+.hero-vlsi-grid {
+  background-image:
+    linear-gradient(to right, rgba(139, 149, 158, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 149, 158, 0.085) 1px, transparent 1px),
+    linear-gradient(to right, rgba(139, 149, 158, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 149, 158, 0.04) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+
+/* Chip-style minimalist card with subtle corner pad markers */
+.chip-card {
+  position: relative;
+  border-radius: 5px;
+  border: 1px solid var(--color-silver-line);
+  background-color: var(--color-white);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chip-card::before,
+.chip-card::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  border-color: var(--color-silver);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chip-card::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--color-silver);
+  border-left: 2px solid var(--color-silver);
+  border-top-left-radius: 2px;
+}
+
+.chip-card::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid var(--color-silver);
+  border-bottom: 2px solid var(--color-silver);
+  border-bottom-right-radius: 2px;
+}
+
+.chip-card-interactive:hover {
+  border-color: var(--color-mit-red);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.22);
+}
+
+.chip-card-interactive:hover::before,
+.chip-card-interactive:hover::after {
+  border-color: var(--color-mit-red);
+}
+
+.chip-card-featured {
+  border-color: rgba(117, 0, 20, 0.45);
+}
+
+.chip-card-featured::before,
+.chip-card-featured::after {
+  border-color: var(--color-mit-red);
+}
+
+/* One-time routing trace pulse on page load */
+@keyframes trace-pulse-once {
   0% {
-    transform: translate3d(0, 0, 0);
+    stroke-dashoffset: 100;
+    opacity: 0;
   }
-  50% {
-    transform: translate3d(-48px, 0, 0);
+  12% {
+    opacity: 0.9;
+  }
+  78% {
+    opacity: 0.7;
   }
   100% {
-    transform: translate3d(0, 0, 0);
+    stroke-dashoffset: -100;
+    opacity: 0;
   }
 }
 
-.optical-wave-primary {
-  animation: optical-drift 18s ease-in-out infinite;
+.hero-trace-pulse {
+  stroke-dasharray: 28 172;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  animation: trace-pulse-once 2.3s cubic-bezier(0.22, 1, 0.36, 1) 0.2s 1 forwards;
 }
 
-.optical-wave-secondary {
-  animation: optical-drift 26s ease-in-out infinite reverse;
+.hero-trace-pulse-delayed {
+  stroke-dasharray: 22 178;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  animation: trace-pulse-once 2.5s cubic-bezier(0.22, 1, 0.36, 1) 0.65s 1 forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .optical-wave-primary,
-  .optical-wave-secondary {
+  .hero-trace-pulse,
+  .hero-trace-pulse-delayed {
     animation: none;
+    opacity: 0;
+  }
+  .chip-card,
+  .chip-card::before,
+  .chip-card::after {
+    transition: none;
+  }
+  .chip-card-interactive:hover {
+    transform: none;
   }
 }
 
 @media print {
   @page {
-    margin: 14mm;
+    margin: 12mm;
   }
   html,
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
-    font-size: 11pt;
+    color: #000000 !important;
+    font-size: 10.5pt;
+  }
+  .hero-vlsi-grid {
+    background-image: none !important;
+  }
+  .chip-card {
+    box-shadow: none !important;
+    transform: none !important;
+    border-color: #cbd5e1 !important;
+    break-inside: avoid;
+  }
+  .chip-card::before,
+  .chip-card::after {
+    display: none !important;
   }
 }

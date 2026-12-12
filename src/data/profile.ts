@@ -10,6 +10,7 @@ export interface ExperienceItem {
   organization: string;
   period: string;
   isCurrent: boolean;
+  isFeatured?: boolean;
   category: Exclude<ExperienceCategoryId, 'all'>;
   categoryLabel: string;
   highlights: string[];
@@ -26,9 +27,11 @@ export interface RecognitionItem {
 }
 
 export interface SkillGroup {
+  code: string;
   title: string;
   description: string;
-  focus: string;
+  tags: string[];
+  isPlaceholder?: boolean;
 }
 
 export interface TimelineItem {
@@ -45,6 +48,12 @@ export interface ProofHighlight {
   href: string;
 }
 
+export interface FlowStage {
+  step: string;
+  name: string;
+  detail: string;
+}
+
 export interface ResearchPublication {
   projectTitle: string;
   code: string;
@@ -52,6 +61,11 @@ export interface ResearchPublication {
   supervisor: string;
   rating: string;
   paperTitle: string;
+  problem: string;
+  role: string;
+  tools: string;
+  toolsIsPlaceholder: boolean;
+  result: string;
   objective: string;
   venueSummary: string;
   publisher: string;
@@ -71,18 +85,24 @@ export interface PortfolioContent {
   };
   skipToContent: string;
   languageSwitch: {
-    label: string;
     ariaLabel: string;
+    mobileLabel: string;
+  };
+  toast: {
+    emailCopied: string;
+    phoneCopied: string;
+    citationCopied: string;
+    copyFailed: string;
   };
   hero: {
     discipline: string;
     city: string;
     availability: string;
+    roleTrack: string;
+    roleTrackNote: string;
     majorPrefix: string;
     majorHighlight: string;
     majorSuffix: string;
-    focusPrefix: string;
-    focusHighlight: string;
     ledeBeforeCamera: string;
     ledeCamera: string;
     ledeAfterCamera: string;
@@ -93,22 +113,14 @@ export interface PortfolioContent {
   };
   portrait: {
     alt: string;
-    uploadAriaLabel: string;
-    addPhoto: string;
-    replacePhoto: string;
-    removePhotoAriaLabel: string;
     institutionCaption: string;
-    topRightLabel: string;
-    errInvalidType: string;
-    errReadFile: string;
-    errDecodeImage: string;
-    errPreview: string;
-    errStorageFull: string;
-    errLoadGeneric: string;
+    dieLabel: string;
+    pinOneLabel: string;
   };
   proofHighlights: ProofHighlight[];
   about: {
     heading: string;
+    label: string;
     paragraphs: string[];
     facts: { label: string; value: string }[];
     education: {
@@ -119,19 +131,30 @@ export interface PortfolioContent {
       courseworkLabel: string;
       coursework: string[];
     };
+    flow: {
+      kicker: string;
+      title: string;
+      disclaimer: string;
+      stages: FlowStage[];
+    };
   };
   experience: {
     heading: string;
+    label: string;
     filterAriaLabel: string;
     currentLabel: string;
+    featuredLabel: string;
     filters: { id: ExperienceCategoryId; label: string }[];
     items: ExperienceItem[];
   };
   research: {
     heading: string;
-    publisherLabel: string;
-    indexingLabel: string;
-    supervisorLabel: string;
+    label: string;
+    awardsHeading: string;
+    problemLabel: string;
+    roleLabel: string;
+    toolsLabel: string;
+    resultLabel: string;
     copyCitation: string;
     citationCopied: string;
     inspectDetails: string;
@@ -147,16 +170,20 @@ export interface PortfolioContent {
   };
   skills: {
     heading: string;
+    label: string;
+    placeholderTag: string;
     items: SkillGroup[];
   };
   timeline: {
     heading: string;
+    label: string;
     filterAriaLabel: string;
     filters: { id: TimelineCategoryId; label: string }[];
     items: TimelineItem[];
   };
   contact: {
     heading: string;
+    label: string;
     note: string;
     emailLabel: string;
     phoneLabel: string;
@@ -210,7 +237,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       { id: 'timeline', label: 'Timeline' },
     ],
     header: {
-      cta: 'Get in Touch',
+      cta: 'Contact',
       primaryNavLabel: 'Primary navigation',
       mobileNavLabel: 'Mobile navigation',
       openMenuLabel: 'Open navigation menu',
@@ -218,45 +245,42 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     },
     skipToContent: 'Skip to main content',
     languageSwitch: {
-      label: 'Tiếng Việt',
       ariaLabel: 'Switch language to Vietnamese',
+      mobileLabel: 'Chuyển sang Tiếng Việt',
+    },
+    toast: {
+      emailCopied: 'Copied email address',
+      phoneCopied: 'Copied phone number',
+      citationCopied: 'Copied citation to clipboard',
+      copyFailed: 'Copy failed — please select and copy manually',
     },
     hero: {
       discipline: 'Electronics & Telecommunications Engineering',
       city: 'Ho Chi Minh City',
       availability: 'Open to opportunities',
+      roleTrack: 'Physical Design - VLSI',
+      roleTrackNote: 'Target Track',
       majorPrefix: 'Fourth-year ',
       majorHighlight: 'Electronics & Telecommunications Engineering',
       majorSuffix: ' student at Saigon University.',
-      focusPrefix: 'Focused on ',
-      focusHighlight: 'Physical Design - VLSI',
       ledeBeforeCamera: 'Internship experience supporting the ',
       ledeCamera: 'AI Chip Camera (CDC)',
       ledeAfterCamera: ' project at FPT Telecom.',
       copyEmail: 'Copy Email',
-      emailCopied: 'Email Copied',
-      copyFailed: 'Copy failed — select below',
-      savePdf: 'Save as PDF',
+      emailCopied: 'Copied',
+      copyFailed: 'Copy failed',
+      savePdf: 'Save PDF',
     },
     portrait: {
       alt: 'Portrait of Phan Mai Thanh Bình',
-      uploadAriaLabel: 'Upload portrait photo',
-      addPhoto: 'Add Photo',
-      replacePhoto: 'Replace',
-      removePhotoAriaLabel: 'Remove portrait photo',
       institutionCaption: 'Saigon University · 2023 – 2028',
-      topRightLabel: 'HCMC, VN',
-      errInvalidType: 'Please select a JPG, PNG, or WebP image.',
-      errReadFile: 'Could not read the selected image file.',
-      errDecodeImage: 'The selected file could not be decoded as an image.',
-      errPreview: 'Unable to prepare image preview.',
-      errStorageFull: 'Photo preview loaded for this session (browser storage is full).',
-      errLoadGeneric: 'Unable to load that image.',
+      dieLabel: 'VLSI · EET',
+      pinOneLabel: 'PIN 1',
     },
     proofHighlights: [
       {
         value: 'FPT Telecom',
-        label: 'Project Support Intern · AI Chip Camera',
+        label: 'Project Support Intern · AI Chip Camera (CDC)',
         href: '#experience',
       },
       {
@@ -277,12 +301,14 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     ],
     about: {
       heading: 'About',
+      label: 'Profile & Focus',
       paragraphs: [
         "I'm a fourth-year student in Electronics and Telecommunications Engineering, currently working as a Project Support Intern on the AI Chip Camera project at FPT Telecom, assisting with project planning.",
         'Student association work taught me how to organize people, run internal communication, and take a program from idea to execution. I learn standardized processes quickly, pay attention to detail, and care about the team doing well—not just my own part.',
         'On the technical side, my favourite ground is where signals meet the real world: optical channels over rivers, VLANs in a lab rack, and sensors in a smart garden.',
       ],
       facts: [
+        { label: 'Target track', value: 'Physical Design - VLSI' },
         { label: 'Based in', value: 'Tăng Nhơn Phú, Ho Chi Minh City' },
         { label: 'University', value: 'Saigon University (4th year)' },
         { label: 'Current role', value: 'Project Support Intern, FPT Telecom' },
@@ -305,11 +331,46 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           'IoT Programming',
         ],
       },
+      flow: {
+        kicker: 'Study Direction · Not Prior Work Experience',
+        title: 'Physical Design Flow (RTL-to-GDSII)',
+        disclaimer:
+          'This diagram illustrates the core IC backend sequence I am studying and targeting next. It represents my learning orientation rather than completed production tape-out experience.',
+        stages: [
+          {
+            step: '01',
+            name: 'Floorplan',
+            detail: 'Die dimensions, macro placement, I/O layout, and power grid planning.',
+          },
+          {
+            step: '02',
+            name: 'Placement',
+            detail: 'Standard-cell positioning for balanced wirelength and routing congestion.',
+          },
+          {
+            step: '03',
+            name: 'CTS',
+            detail: 'Clock tree synthesis to manage clock skew and insertion latency.',
+          },
+          {
+            step: '04',
+            name: 'Routing',
+            detail: 'Global and detailed metal interconnect routing following design rules.',
+          },
+          {
+            step: '05',
+            name: 'Signoff',
+            detail: 'Final timing, DRC, and LVS verification prior to GDSII delivery.',
+          },
+        ],
+      },
     },
     experience: {
       heading: 'Experience',
+      label: 'Work & Activities',
       filterAriaLabel: 'Filter experience by area',
       currentLabel: 'Current',
+      featuredLabel: 'Key Project',
       filters: [
         { id: 'all', label: 'All' },
         { id: 'tech', label: 'Tech & Project' },
@@ -319,14 +380,15 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       items: [
         {
           id: 'fpt-telecom',
-          role: 'Project Support Intern · AI Chip Camera Project Planning',
+          role: 'Project Support Intern · AI Chip Camera (CDC) Project Planning',
           organization: 'FPT Telecom',
           period: 'Present',
           isCurrent: true,
+          isFeatured: true,
           category: 'tech',
           categoryLabel: 'Tech & Project',
           highlights: [
-            'Supported the implementation plan and progress tracking for the AI Chip Camera project; compiled information for stakeholder reports.',
+            'Supported the implementation plan and progress tracking for the AI Chip Camera (CDC) project; compiled information for stakeholder reports.',
             'Coordinated with technical and operations teams to keep documentation and work checklists up to date.',
             'Built time management and problem-solving habits in a professional tech corporate environment.',
           ],
@@ -375,12 +437,15 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     },
     research: {
       heading: 'Research & Awards',
-      publisherLabel: 'Publisher',
-      indexingLabel: 'Indexed in',
-      supervisorLabel: 'Supervisor',
+      label: 'Publication & Honors',
+      awardsHeading: 'Competitions & Recognition',
+      problemLabel: 'Problem',
+      roleLabel: 'Role',
+      toolsLabel: 'Tools',
+      resultLabel: 'Result',
       copyCitation: 'Copy Citation',
-      citationCopied: 'Citation Copied',
-      inspectDetails: 'Inspect Details',
+      citationCopied: 'Copied',
+      inspectDetails: 'View Full Details',
       publication: {
         projectTitle: 'University-level Scientific Research Project',
         code: 'SV2024-116',
@@ -389,6 +454,13 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         rating: 'Rated Good',
         paperTitle:
           'Design of FSO-MIMO Wireless Optical Channels to Increase Signal-to-Noise Ratio on River and Swamp Transmission Lines',
+        problem:
+          'Modelling free-space optical (FSO-MIMO) wireless channels to improve signal-to-noise ratio and serve as a backup link for river- and swamp-crossing fiber optic lines.',
+        role: 'Co-author on project SV2024-116, supervised by Dr. Hồ Văn Cừu.',
+        tools: 'Placeholder — specific simulation software and modelling tools to be added.',
+        toolsIsPlaceholder: true,
+        result:
+          'Rated Good at university review. Accepted and presented at ICEOE 2025; published in Springer Lecture Notes in Civil Engineering (EI Compendex, Scopus, Inspec).',
         objective:
           'Research on free-space optical channel models to establish a backup transmission line for river-crossing fiber optic links.',
         venueSummary:
@@ -465,45 +537,61 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       citationFormatLabel: 'Citation format',
       citationFormatsAriaLabel: 'Citation formats',
       copyPrefix: 'Copy',
-      citationCopied: 'Citation Copied',
+      citationCopied: 'Copied',
     },
     skills: {
       heading: 'Skills',
+      label: 'Capability Groups',
+      placeholderTag: 'To be updated',
       items: [
         {
+          code: 'HARDWARE / NET',
           title: 'Technical',
           description:
             'LAN/VLAN configuration, IoT programming, microcontrollers, and optical channel modelling.',
-          focus: 'Networking · Embedded · Optical links',
+          tags: ['LAN/VLAN', 'IoT Programming', 'Microcontrollers', 'Optical Modelling'],
         },
         {
+          code: 'VLSI / BACKEND',
+          title: 'Physical Design - VLSI',
+          description:
+            'Placeholder — EDA tools, scripting languages, and RTL-to-GDSII lab coursework will be listed here as completed.',
+          tags: ['Study Direction'],
+          isPlaceholder: true,
+        },
+        {
+          code: 'TOOLS / MEDIA',
           title: 'Office & Media',
           description:
             'Google Workspace and Microsoft Office (MOS Word, MOS PowerPoint). Graphic design, video shooting, and editing.',
-          focus: 'Documentation · Visual communication',
+          tags: ['Google Workspace', 'MOS Word', 'MOS PowerPoint', 'Video & Design'],
         },
         {
+          code: 'COORDINATION',
           title: 'Teamwork & Leadership',
           description:
             'Leading Youth Union and Student Association teams; running programs from initial idea to execution.',
-          focus: 'Coordination · Program delivery',
+          tags: ['Team Coordination', 'Program Delivery', 'Internal Comms'],
         },
         {
+          code: 'OPERATIONS',
           title: 'Work Ethic',
           description:
             'Learns technical procedures fast, follows labor safety rules, punctual, and accustomed to lab and factory settings.',
-          focus: 'Process discipline · Reliability',
+          tags: ['Standard Procedures', 'Labor Safety', 'Punctuality'],
         },
         {
+          code: 'LANGUAGE',
           title: 'English',
           description:
             'Reads technical documents, equipment configurations, and hardware specs. Working toward TOEIC 600+ by end of 2026.',
-          focus: 'Technical reading · Target TOEIC 600+',
+          tags: ['Technical Reading', 'Hardware Specs', 'Target TOEIC 600+'],
         },
       ],
     },
     timeline: {
       heading: 'Timeline',
+      label: 'Milestones & Certificates',
       filterAriaLabel: 'Filter timeline entries',
       filters: [
         { id: 'all', label: 'All' },
@@ -514,7 +602,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         {
           id: 'tl-fpt',
           year: '2026',
-          entry: 'Project Support Intern at FPT Telecom, AI Chip Camera project',
+          entry: 'Project Support Intern at FPT Telecom, AI Chip Camera (CDC) project',
           category: 'milestones',
           categoryLabel: 'Milestone',
         },
@@ -565,6 +653,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     },
     contact: {
       heading: 'Get in touch',
+      label: 'Contact',
       note: 'Looking for internships and roles in telecom, networking, or tech project coordination. The fastest way to reach me is email.',
       emailLabel: 'Email',
       phoneLabel: 'Phone',
@@ -600,45 +689,42 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     },
     skipToContent: 'Chuyển đến nội dung chính',
     languageSwitch: {
-      label: 'English',
       ariaLabel: 'Chuyển ngôn ngữ sang tiếng Anh',
+      mobileLabel: 'Switch to English',
+    },
+    toast: {
+      emailCopied: 'Đã sao chép email',
+      phoneCopied: 'Đã sao chép số điện thoại',
+      citationCopied: 'Đã sao chép trích dẫn',
+      copyFailed: 'Không thể sao chép — vui lòng chọn thủ công',
     },
     hero: {
       discipline: 'Kỹ thuật Điện tử - Viễn thông',
       city: 'TP. Hồ Chí Minh',
       availability: 'Sẵn sàng đón nhận cơ hội',
+      roleTrack: 'Physical Design - VLSI',
+      roleTrackNote: 'Định hướng',
       majorPrefix: 'Sinh viên năm tư ngành ',
       majorHighlight: 'Kỹ thuật Điện tử - Viễn thông',
       majorSuffix: ' tại Trường Đại học Sài Gòn.',
-      focusPrefix: 'Định hướng theo chuyên ngành ',
-      focusHighlight: 'Physical Design - VLSI',
       ledeBeforeCamera: 'Có kinh nghiệm thực tập Hỗ trợ dự án ',
       ledeCamera: 'AI Chip Camera (CDC)',
       ledeAfterCamera: ' tại FPT Telecom.',
       copyEmail: 'Sao chép email',
-      emailCopied: 'Đã sao chép email',
-      copyFailed: 'Không thể sao chép — chọn bên dưới',
-      savePdf: 'Lưu bản PDF',
+      emailCopied: 'Đã sao chép',
+      copyFailed: 'Lỗi sao chép',
+      savePdf: 'Lưu PDF',
     },
     portrait: {
       alt: 'Ảnh chân dung Phan Mai Thanh Bình',
-      uploadAriaLabel: 'Tải ảnh chân dung lên',
-      addPhoto: 'Thêm ảnh',
-      replacePhoto: 'Đổi ảnh',
-      removePhotoAriaLabel: 'Xóa ảnh chân dung',
-      institutionCaption: 'Đại học Sài Gòn · 2023 - 2028',
-      topRightLabel: 'TP.HCM, VN',
-      errInvalidType: 'Vui lòng chọn tệp ảnh JPG, PNG hoặc WebP.',
-      errReadFile: 'Không thể đọc tệp ảnh đã chọn.',
-      errDecodeImage: 'Tệp đã chọn không phải là định dạng ảnh hợp lệ.',
-      errPreview: 'Không thể tạo bản xem trước cho ảnh.',
-      errStorageFull: 'Đã hiển thị ảnh cho phiên này (bộ nhớ trình duyệt đã đầy).',
-      errLoadGeneric: 'Không thể tải ảnh đã chọn.',
+      institutionCaption: 'Đại học Sài Gòn · 2023 – 2028',
+      dieLabel: 'VLSI · EET',
+      pinOneLabel: 'PIN 1',
     },
     proofHighlights: [
       {
         value: 'FPT Telecom',
-        label: 'Thực tập sinh Hỗ trợ dự án · AI Chip Camera',
+        label: 'Thực tập sinh Hỗ trợ dự án · AI Chip Camera (CDC)',
         href: '#experience',
       },
       {
@@ -659,12 +745,14 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     ],
     about: {
       heading: 'Giới thiệu',
+      label: 'Hồ sơ & Định hướng',
       paragraphs: [
         'Mình là sinh viên năm tư ngành Kỹ thuật Điện tử – Viễn thông, hiện là Thực tập sinh Hỗ trợ dự án tại FPT Telecom, tham gia lập kế hoạch cho dự án AI Chip Camera.',
         'Hoạt động trong Hội Sinh viên giúp mình rèn khả năng điều phối nhân sự, truyền thông nội bộ và triển khai chương trình từ ý tưởng đến khi hoàn thiện. Mình tiếp thu nhanh quy trình chuẩn hóa, chú trọng tiểu tiết và đề cao kết quả chung của cả nhóm.',
         'Về mặt kỹ thuật, mình đặc biệt hứng thú ở nơi tín hiệu gắn với thực tế: kênh truyền quang vượt sông, hệ thống VLAN trong phòng lab và cảm biến trong khu vườn thông minh.',
       ],
       facts: [
+        { label: 'Định hướng', value: 'Physical Design - VLSI' },
         { label: 'Khu vực', value: 'Tăng Nhơn Phú, TP. Hồ Chí Minh' },
         { label: 'Trường học', value: 'Đại học Sài Gòn (Năm tư)' },
         { label: 'Vị trí hiện tại', value: 'Thực tập sinh Hỗ trợ dự án, FPT Telecom' },
@@ -687,11 +775,46 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
           'Lập trình IoT',
         ],
       },
+      flow: {
+        kicker: 'Định hướng học tập · Chưa phải kinh nghiệm thực tế',
+        title: 'Quy trình Physical Design (RTL-to-GDSII)',
+        disclaimer:
+          'Sơ đồ này thể hiện chuỗi công đoạn thiết kế vật lý vi mạch mà mình đang tìm hiểu và định hướng theo đuổi, không trình bày như kinh nghiệm triển khai dự án thực tế.',
+        stages: [
+          {
+            step: '01',
+            name: 'Floorplan',
+            detail: 'Hoạch định diện tích die, vị trí macro, chân I/O và mạng lưới nguồn.',
+          },
+          {
+            step: '02',
+            name: 'Placement',
+            detail: 'Bố trí standard cell cân bằng độ dài dây nối và mật độ tắc nghẽn.',
+          },
+          {
+            step: '03',
+            name: 'CTS',
+            detail: 'Tổng hợp cây xung nhịp nhằm kiểm soát độ lệch và độ trễ clock.',
+          },
+          {
+            step: '04',
+            name: 'Routing',
+            detail: 'Đi dây kết nối các lớp kim loại tuân thủ chặt chẽ luật thiết kế.',
+          },
+          {
+            step: '05',
+            name: 'Signoff',
+            detail: 'Kiểm tra timing, DRC và LVS lần cuối trước khi xuất tệp GDSII.',
+          },
+        ],
+      },
     },
     experience: {
       heading: 'Kinh nghiệm',
+      label: 'Công việc & Hoạt động',
       filterAriaLabel: 'Lọc kinh nghiệm theo lĩnh vực',
       currentLabel: 'Hiện tại',
+      featuredLabel: 'Dự án trọng tâm',
       filters: [
         { id: 'all', label: 'Tất cả' },
         { id: 'tech', label: 'Kỹ thuật & Dự án' },
@@ -701,14 +824,15 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       items: [
         {
           id: 'fpt-telecom',
-          role: 'Thực tập sinh Hỗ trợ dự án · Lập kế hoạch dự án AI Chip Camera',
+          role: 'Thực tập sinh Hỗ trợ dự án · Lập kế hoạch dự án AI Chip Camera (CDC)',
           organization: 'FPT Telecom',
           period: 'Hiện tại',
           isCurrent: true,
+          isFeatured: true,
           category: 'tech',
           categoryLabel: 'Kỹ thuật & Dự án',
           highlights: [
-            'Hỗ trợ lập kế hoạch triển khai và theo dõi tiến độ dự án AI Chip Camera; tổng hợp thông tin phục vụ báo cáo cho các bên liên quan.',
+            'Hỗ trợ lập kế hoạch triển khai và theo dõi tiến độ dự án AI Chip Camera (CDC); tổng hợp thông tin phục vụ báo cáo cho các bên liên quan.',
             'Phối hợp với đội ngũ kỹ thuật và vận hành để cập nhật đầy đủ tài liệu và danh mục công việc.',
             'Rèn luyện kỹ năng quản lý thời gian và giải quyết vấn đề trong môi trường doanh nghiệp công nghệ chuyên nghiệp.',
           ],
@@ -757,11 +881,14 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     },
     research: {
       heading: 'Nghiên cứu & Giải thưởng',
-      publisherLabel: 'Nhà xuất bản',
-      indexingLabel: 'Chỉ mục',
-      supervisorLabel: 'Giảng viên hướng dẫn',
+      label: 'Công bố & Thành tích',
+      awardsHeading: 'Cuộc thi & Khen thưởng',
+      problemLabel: 'Vấn đề',
+      roleLabel: 'Vai trò',
+      toolsLabel: 'Công cụ',
+      resultLabel: 'Kết quả',
       copyCitation: 'Sao chép trích dẫn',
-      citationCopied: 'Đã sao chép trích dẫn',
+      citationCopied: 'Đã sao chép',
       inspectDetails: 'Xem chi tiết',
       publication: {
         projectTitle: 'Đề tài Nghiên cứu Khoa học cấp Trường',
@@ -771,6 +898,13 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         rating: 'Xếp loại Tốt',
         paperTitle:
           'Design of FSO-MIMO Wireless Optical Channels to Increase Signal-to-Noise Ratio on River and Swamp Transmission Lines',
+        problem:
+          'Nghiên cứu mô hình kênh truyền quang không dây FSO-MIMO nhằm tăng tỷ số tín hiệu trên nhiễu (SNR) và thiết lập tuyến truyền dẫn dự phòng cho cáp quang vượt sông, đầm lầy.',
+        role: 'Đồng tác giả trong đề tài SV2024-116, dưới sự hướng dẫn của TS. Hồ Văn Cừu.',
+        tools: 'Placeholder — sẽ bổ sung tên phần mềm và môi trường mô phỏng cụ thể.',
+        toolsIsPlaceholder: true,
+        result:
+          'Đề tài xếp loại Tốt. Bài báo được chấp nhận và trình bày tại ICEOE 2025, xuất bản bởi Springer — Lecture Notes in Civil Engineering (EI Compendex, Scopus, Inspec).',
         objective:
           'Nghiên cứu mô hình kênh truyền quang trong không gian tự do (FSO) nhằm thiết lập tuyến truyền dẫn dự phòng cho cáp quang vượt sông.',
         venueSummary:
@@ -846,45 +980,61 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
       citationFormatLabel: 'Định dạng trích dẫn',
       citationFormatsAriaLabel: 'Các định dạng trích dẫn',
       copyPrefix: 'Sao chép',
-      citationCopied: 'Đã sao chép trích dẫn',
+      citationCopied: 'Đã sao chép',
     },
     skills: {
       heading: 'Kỹ năng',
+      label: 'Nhóm năng lực',
+      placeholderTag: 'Đang cập nhật',
       items: [
         {
+          code: 'PHẦN CỨNG / MẠNG',
           title: 'Kỹ thuật',
           description:
             'Cấu hình LAN/VLAN, lập trình IoT, vi điều khiển và mô hình hóa kênh truyền quang.',
-          focus: 'Mạng máy tính · Nhúng · Thông tin quang',
+          tags: ['LAN/VLAN', 'Lập trình IoT', 'Vi điều khiển', 'Mô hình quang'],
         },
         {
+          code: 'VLSI / BACKEND',
+          title: 'Physical Design - VLSI',
+          description:
+            'Placeholder — sẽ bổ sung công cụ EDA, ngôn ngữ script và các bài lab RTL-to-GDSII sau khi hoàn thành.',
+          tags: ['Định hướng học tập'],
+          isPlaceholder: true,
+        },
+        {
+          code: 'CÔNG CỤ / MEDIA',
           title: 'Văn phòng & Truyền thông',
           description:
             'Google Workspace và Microsoft Office (MOS Word, MOS PowerPoint). Thiết kế đồ họa, quay và dựng video.',
-          focus: 'Tài liệu · Truyền thông hình ảnh',
+          tags: ['Google Workspace', 'MOS Word', 'MOS PowerPoint', 'Thiết kế & Video'],
         },
         {
+          code: 'ĐIỀU PHỐI',
           title: 'Làm việc nhóm & Lãnh đạo',
           description:
             'Điều phối đội ngũ Đoàn – Hội Sinh viên; tổ chức và vận hành chương trình từ ý tưởng ban đầu đến thực thi.',
-          focus: 'Điều phối · Triển khai chương trình',
+          tags: ['Điều phối nhóm', 'Tổ chức sự kiện', 'Truyền thông nội bộ'],
         },
         {
+          code: 'VẬN HÀNH',
           title: 'Tác phong làm việc',
           description:
             'Tiếp thu nhanh quy trình kỹ thuật, tuân thủ an toàn lao động, đúng giờ và quen thuộc với môi trường phòng lab cũng như nhà xưởng.',
-          focus: 'Kỷ luật quy trình · Tin cậy',
+          tags: ['Quy trình chuẩn', 'An toàn lao động', 'Đúng giờ'],
         },
         {
+          code: 'NGOẠI NGỮ',
           title: 'Tiếng Anh',
           description:
             'Đọc hiểu tài liệu kỹ thuật, hướng dẫn cấu hình thiết bị và thông số phần cứng. Đang hướng tới TOEIC 600+ vào cuối năm 2026.',
-          focus: 'Đọc hiểu chuyên ngành · Mục tiêu TOEIC 600+',
+          tags: ['Đọc tài liệu kỹ thuật', 'Thông số phần cứng', 'Mục tiêu TOEIC 600+'],
         },
       ],
     },
     timeline: {
       heading: 'Cột mốc',
+      label: 'Hành trình & Chứng chỉ',
       filterAriaLabel: 'Lọc các cột mốc thời gian',
       filters: [
         { id: 'all', label: 'Tất cả' },
@@ -895,7 +1045,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
         {
           id: 'tl-fpt',
           year: '2026',
-          entry: 'Thực tập sinh Hỗ trợ dự án tại FPT Telecom, dự án AI Chip Camera',
+          entry: 'Thực tập sinh Hỗ trợ dự án tại FPT Telecom, dự án AI Chip Camera (CDC)',
           category: 'milestones',
           categoryLabel: 'Cột mốc',
         },
@@ -946,6 +1096,7 @@ export const CONTENT: Record<Locale, PortfolioContent> = {
     },
     contact: {
       heading: 'Liên hệ',
+      label: 'Kết nối',
       note: 'Đang tìm kiếm cơ hội thực tập và vị trí trong lĩnh vực viễn thông, mạng máy tính hoặc điều phối dự án công nghệ. Cách nhanh nhất để liên hệ là qua email.',
       emailLabel: 'Email',
       phoneLabel: 'Điện thoại',
